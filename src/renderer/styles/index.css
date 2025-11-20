@@ -1,0 +1,182 @@
+/**
+ * Neo-Noir Glass Monitor — Global Styles & Design Token System
+ * Image Converter
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ========== DESIGN TOKENS ========== */
+:root {
+  /* Backgrounds */
+  --bg-void: #0a0b0e;
+  --bg-surface: #111214;
+  --bg-card: #141518;
+  --bg-card-hover: #1a1b1f;
+  --bg-sidebar: #0d0e10;
+  --bg-tertiary: #18191c;
+  --bg-input: #18191c;
+
+  /* Typography */
+  --text-primary: #e8e8ec;
+  --text-secondary: #9a9aa6;
+  --text-muted: #5c5c6a;
+  --text-dim: #44444e;
+  --text-heading: #f4f4f7;
+  --text-accent: #14b8a6;
+  --text-inverse: #0a0b0e;
+
+  /* Accents */
+  --accent-teal: #14b8a6;
+  --accent-teal-dim: rgba(20,184,166,0.12);
+  --accent-teal-glow: rgba(20,184,166,0.25);
+  --accent-teal-hover: #0d9488;
+  --accent-blue: #06b6d4;
+  --accent-purple: #8b5cf6;
+
+  /* Status */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  /* Borders */
+  --border-subtle: #1e1e24;
+  --border-light: #2a2a30;
+  --border-glow: rgba(20,184,166,0.25);
+  --border-focus: #14b8a6;
+  --glass-border: rgba(255,255,255,0.05);
+  --glass-bg: rgba(255,255,255,0.03);
+  --glass-highlight: rgba(255,255,255,0.06);
+
+  /* Gradients */
+  --gradient-card: linear-gradient(145deg, #141518, #18191c);
+  --gradient-sidebar: linear-gradient(180deg, #0d0e10, #0a0b0e);
+  --gradient-bg: linear-gradient(160deg, #0a0b0e, #0f1012);
+  --gradient-button: linear-gradient(135deg, #14b8a6, #0d9488);
+
+  /* Shadows — all 2+ layers */
+  --shadow-card: 0 2px 4px rgba(0,0,0,0.15), 0 4px 12px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.15);
+  --shadow-card-hover: 0 4px 8px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.25), 0 16px 44px rgba(0,0,0,0.2);
+  --shadow-xl: 0 4px 8px rgba(0,0,0,0.15), 0 8px 16px rgba(0,0,0,0.15), 0 16px 32px rgba(0,0,0,0.2), 0 32px 64px rgba(0,0,0,0.25);
+  --shadow-glow: 0 0 16px rgba(20,184,166,0.15);
+  --shadow-glow-strong: 0 0 24px rgba(20,184,166,0.25);
+  --shadow-button: 0 2px 8px rgba(0,0,0,0.2), 0 4px 16px rgba(20,184,166,0.2);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+
+  /* Font */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== BASE RESET ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Float gap — desktop visible through padding */
+html, body {
+  background: transparent !important;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  padding: 16px;
+  height: 100vh;
+  box-sizing: border-box;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+  -webkit-app-region: no-drag;
+}
+
+#root {
+  height: 100%;
+  background: transparent;
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--text-heading);
+  letter-spacing: 0;
+}
+
+p { color: var(--text-secondary); }
+
+a {
+  color: var(--accent-teal);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover { color: var(--accent-teal-hover); }
+
+button {
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 14px;
+}
+
+select, input, textarea {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* ========== SELECTION ========== */
+::selection {
+  background: var(--accent-teal-dim);
+  color: var(--text-heading);
+}
+
+/* ========== FOCUS ========== */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(20,184,166,0.3);
+}
+
+/* ========== SCROLLBARS — invisible at rest, visible on hover ========== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(42,42,50,0) transparent;
+}
+*:hover {
+  scrollbar-color: #2a2a32 transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(42,42,50,0);
+  border-radius: 3px;
+}
+*:hover::-webkit-scrollbar-thumb { background: #2a2a32; }
+*::-webkit-scrollbar-thumb:hover { background: #3a3a44; }
+*::-webkit-scrollbar-corner { background: transparent; }
